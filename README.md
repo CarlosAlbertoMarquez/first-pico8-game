@@ -26,3 +26,7 @@ Necesitas PICO-8 para ejecutarlo.
 - Fondo de estrellas en movimiento con distintas velocidades y colores.
 - Disparo con sonido, flash de boca de cañón y bala.
 - Marcador de puntuación y 4 vidas.
+
+## Créditos
+
+Hecho siguiendo la serie [Pico-8 Tutorial - Shmup](https://www.youtube.com/playlist?list=PLea8cjCua_P3Sfq4XJqNVbd1vsWnh7LZd) de [Lazy Devs](https://www.youtube.com/@LazyDevs) en YouTube.
