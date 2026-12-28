@@ -61,44 +61,54 @@ function startgame()
  
  life=4
  
- starx={}
- stary={}
- starspd={}
+
+ 
+ stars={}
+ 
  for i=1, 100 do
-  add(starx,rnd(128))
-  add(stary,rnd(128))
-  add(starspd,rnd(1.5)+0.5)
- end 	
+  local newstar={}
+  newstar.x=flr(rnd(128))
+  newstar.y=flr(rnd(128))
+  newstar.spd=rnd(1.5)+0.5
+  add (stars,newstar)
+
+ end 
+ 
+ buls={}
 end
 -->8
 --tools
 
 function starfield ()
  
- for i=1,#starx do
+ for i=1,#stars do
+  local mystar=stars[i]
   local scol=6
-  
-  if starspd[i]<1 then
+ 
+  if mystar.spd<1 then
    scol=1
-  elseif starspd[i]<1.5 then
+  elseif mystar.spd<1.5 then
    scol=13
   end
-  
-  
-  
-  pset(starx[i],stary[i],scol) 
+ 
+  pset(mystar.x,mystar.y,scol) 
+ 
  end
-  
 end
+
+
 function animestar()
-  for i=1,#stary do
-   local sy=stary[i]
-   
-   sy=sy+starspd[i]
-   if sy>128 then
-    sy=sy-128
-   end
-   stary[i]=sy 
+ 
+ 
+ for i=1,#stars do
+  local mystar=stars[i]
+  
+  mystar.y=mystar.y+mystar.spd
+  
+  if mystar.y>128 then
+     mystar.y=mystar.y-128
+  end
+ 
  end
 end
 
@@ -110,6 +120,7 @@ function blink()
  end
 end
 -->8
+--update
 function update_game()
  cls(0)
   --reset the position
@@ -134,8 +145,16 @@ function update_game()
  end 
  
   
- --moving the bullet
- buly=buly-4
+ --moving the bullets
+ for i=#buls,1,-1 do
+  local mybul=buls[i]
+  mybul.y=mybul.y-4
+ 
+  if mybul.y<-8 then
+   del(buls,mybul)
+  end 
+ end
+ 
  
  --buttons
  
@@ -160,8 +179,11 @@ function update_game()
   mode="over"
  end
  if btnp(5) then
-  buly=shipy
-  bulx=shipx
+  local newbul={}
+  newbul.x=shipx
+  newbul.y=shipy-3
+  add(buls,newbul)
+  
   sfx(0)
   muzzle=7
  end
@@ -182,17 +204,25 @@ function update_over()
  end
 end
 -->8
+--draw
 function draw_game()	
  --draw the ship
 	spr(shipspr,shipx,shipy)
 	
 	--draw the bullet
-	spr(32,bulx,buly-3)
+	
+
+	for i=1,#buls do
+	 local mybul=buls[i]
+	 spr(32,mybul.x,mybul.y)
+	end
+	
 	
 	--draw the flame of the ship
 	spr(flamespr,shipx,shipy+6)
 	
 	starfield()
+	
 	animestar()
 	
 	--draw the muzzel of the bullet

@@ -24,7 +24,7 @@ Necesitas PICO-8 para ejecutarlo.
 - Pantalla de inicio y pantalla de game over.
 - Nave con sprite animado al girar y llama del motor animada.
 - Fondo de estrellas en movimiento con distintas velocidades y colores.
-- Disparo con sonido, flash de boca de cañón y bala.
+- Disparo con sonido y flash de boca de cañón, con varias balas en pantalla a la vez.
 - Marcador de puntuación y 4 vidas.
 
 ## Créditos
