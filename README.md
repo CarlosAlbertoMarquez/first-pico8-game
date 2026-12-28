@@ -25,6 +25,8 @@ Necesitas PICO-8 para ejecutarlo.
 - Nave con sprite animado al girar y llama del motor animada.
 - Fondo de estrellas en movimiento con distintas velocidades y colores.
 - Disparo con sonido y flash de boca de cañón, con varias balas en pantalla a la vez.
+- Enemigos animados que aparecen arriba y se mueven por la pantalla (por ahora sin colisiones).
+- Nave, balas y enemigos guardados como tablas de objetos.
 - Marcador de puntuación y 4 vidas.
 
 ## Créditos
