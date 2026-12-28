@@ -1,0 +1,28 @@
+# first-pico8-game
+
+Mi primer juego hecho con [PICO-8](https://www.lexaloffle.com/pico-8.php): un pequeño shooter espacial en 128×128 píxeles.
+
+## Cómo jugar
+
+Necesitas PICO-8 para ejecutarlo.
+
+- Desde la consola de PICO-8: copia `first.p8` en tu carpeta de cartuchos, escribe `load first.p8` y luego `run`.
+- Desde Windows: `pico8.exe -run first.p8`.
+- Con el plugin de PICO-8 para VS Code: abre `first.p8` y pulsa `Ctrl+Shift+B`.
+
+## Controles
+
+| Tecla | Acción |
+| --- | --- |
+| Flechas | Mover la nave |
+| X | Disparar |
+| Z | Terminar la partida (game over) |
+| Z o X en las pantallas de inicio / game over | Empezar o volver a empezar |
+
+## Qué incluye
+
+- Pantalla de inicio y pantalla de game over.
+- Nave con sprite animado al girar y llama del motor animada.
+- Fondo de estrellas en movimiento con distintas velocidades y colores.
+- Disparo con sonido, flash de boca de cañón y bala.
+- Marcador de puntuación y 4 vidas.
