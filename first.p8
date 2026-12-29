@@ -58,7 +58,7 @@ function startgame()
  muzzle=0
  score= 10000
  
- life=4
+ life=1
  
 
  
@@ -131,6 +131,25 @@ function blink()
  return bani[blinkt]
  end
 end
+
+function col(a,b)
+ local a_left=a.x
+ local a_top=a.y
+ local a_right=a.x+7
+ local a_bottom=a.y +7
+ 
+ local b_left=b.x
+ local b_top=b.y
+ local b_right=b.x+7
+ local b_bottom=b.y +7
+ 
+ if a_top>b_bottom then return false end
+ if b_top>a_bottom then return false end
+ if a_left>b_right then return false end
+ if b_left>a_right then return false end
+
+return true
+end
 -->8
 --update
 function update_game()
@@ -139,6 +158,22 @@ function update_game()
  ship.spr=2
  ship.sx=0
  ship.sy=0
+ 
+ --checking the edge
+ if ship.x>118 then
+ 	ship.x=118
+ end
+ if ship.x<3 then
+  ship.x=3
+ end 
+ if ship.y>110 then
+ 	ship.y=110
+ end
+ if ship.y<16 then
+  ship.y=16
+ end
+ 
+
  --animation of the flame
  flamespr=flamespr+1
  if flamespr>10 then
@@ -148,13 +183,7 @@ function update_game()
  if muzzle> 0 then
 	 muzzle=muzzle-1
  end
- --checking the edge
- if ship.x>120 then
- 	ship.x=1
- end
- if ship.x<1 then
-  ship.x=120
- end 
+ 
  --moving enemies
 	for myen in all(enemies) do
 	 myen.y+=1
@@ -164,6 +193,21 @@ function update_game()
 	  myen.spr=16
 	 end
 	end
+ --collition ship x enemies
+ 	for myen in all(enemies) do
+ 	 if col(myen,ship) then
+ 	 life-=1
+ 	 sfx(1)
+ 	 del (enemies,myen)
+ 	 end
+ 	end
+ 	
+ --game over
+ 
+ if life<=0 then 
+  mode="over"
+  return
+ end
   
  --moving the bullets
  for i=#buls,1,-1 do
@@ -195,16 +239,13 @@ function update_game()
  if btn(3) then
   ship.y+=2
  end
- if btn(4) then
-  mode="over"
- end
+
  if btnp(5) then
   local newbul={}
   newbul.x=ship.x
   newbul.y=ship.y-3
   newbul.spr=32
   add(buls,newbul)
-  
   sfx(0)
   muzzle=7
  end
@@ -318,3 +359,4 @@ __map__
 2424242424242424242424242424242424242424242424242424242424242424242424242424242400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 __sfx__
 000100003f5703c57037570335702f5702b5702857024570205701c5701957015570115700c570065700257023000220002200021000200001f0001f0001e0001c0001a000170001600015000140001300012000
+0001000029650396502b650206401c6301862014620106300e6200c6200a650086500565003650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

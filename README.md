@@ -16,7 +16,6 @@ Necesitas PICO-8 para ejecutarlo.
 | --- | --- |
 | Flechas | Mover la nave |
 | X | Disparar |
-| Z | Terminar la partida (game over) |
 | Z o X en las pantallas de inicio / game over | Empezar o volver a empezar |
 
 ## Qué incluye
@@ -25,9 +24,11 @@ Necesitas PICO-8 para ejecutarlo.
 - Nave con sprite animado al girar y llama del motor animada.
 - Fondo de estrellas en movimiento con distintas velocidades y colores.
 - Disparo con sonido y flash de boca de cañón, con varias balas en pantalla a la vez.
-- Enemigos animados que aparecen arriba y se mueven por la pantalla (por ahora sin colisiones).
+- Enemigos animados que aparecen arriba y se mueven por la pantalla.
+- Colisiones nave-enemigo: al tocarte pierdes una vida, suena un efecto y el enemigo desaparece; al quedarte sin vidas pasas a game over.
+- La nave no puede salir de la pantalla.
 - Nave, balas y enemigos guardados como tablas de objetos.
-- Marcador de puntuación y 4 vidas.
+- Marcador de puntuación y sistema de vidas (ahora mismo empiezas con 1 vida).
 
 ## Créditos
 
