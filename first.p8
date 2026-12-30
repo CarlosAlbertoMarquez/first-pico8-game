@@ -7,12 +7,14 @@ function _init()
 	cls(0)
  mode="start"
  blinkt=0
+ t=0 
  
 end
 
 
 function _update()
  blinkt+=1
+ t+=1
 
  if mode=="game" then
   update_game()
@@ -37,6 +39,7 @@ end
 function startgame()
 
  mode="game"
+ t=0
  --ship sprite
  ship={}
  
@@ -51,14 +54,16 @@ function startgame()
  
  
  --bullet position
- bulx=60
- buly=64
+ 
+ bultimer=0
  
  --muzzle for the bullet
  muzzle=0
- score= 10000
+ score= 0
  
- life=1
+ life=4
+ invul=0
+ 
  
 
  
@@ -76,18 +81,14 @@ function startgame()
  buls={}
  enemies={}
  
- local myen={}
- myen.x=60
- myen.y=5
- myen.spr=16
- 
- add(enemies,myen)
+ spawnen()
  
 end
 
 function drwmyspr(myspr)
  spr(myspr.spr,myspr.x,myspr.y)
 end
+
 -->8
 --tools
 
@@ -131,7 +132,7 @@ function blink()
  return bani[blinkt]
  end
 end
-
+--collitions
 function col(a,b)
  local a_left=a.x
  local a_top=a.y
@@ -149,6 +150,17 @@ function col(a,b)
  if b_left>a_right then return false end
 
 return true
+end
+
+function spawnen()
+
+ local myen={}
+ myen.x=rnd(120)
+ myen.y=-8
+ myen.spr=16
+ 
+ add(enemies,myen)
+
 end
 -->8
 --update
@@ -181,7 +193,7 @@ function update_game()
  end
  --animate muzzle flash
  if muzzle> 0 then
-	 muzzle=muzzle-1
+	 muzzle-=1
  end
  
  --moving enemies
@@ -192,16 +204,40 @@ function update_game()
 	 if myen.spr>20 then
 	  myen.spr=16
 	 end
+	 if myen.y>128 then
+	  del(enemies,myen)
+	  spawnen()
+	 end 
 	end
- --collition ship x enemies
- 	for myen in all(enemies) do
- 	 if col(myen,ship) then
- 	 life-=1
- 	 sfx(1)
- 	 del (enemies,myen)
+	--collition bullets x enemies
+	
+ for myen in all(enemies) do
+ 	for mybul in all(buls) do
+   if col(myen,mybul) then
+ 	   del (enemies,myen)
+ 	   del (buls,mybul)
+ 	   sfx(2)
+ 	   spawnen()
+ 	   score+=1
  	 end
- 	end
+	 end
+	end
  	
+
+ --collition ship x enemies
+ 
+ if invul<=0 then
+	 for myen in all(enemies) do
+	 	 if col(myen,ship) then
+	 	 	life-=1
+	 	 	sfx(1)
+	 	 	invul=40
+	 	 end
+	 end
+	else
+	 invul-=1 
+	end	
+ 
  --game over
  
  if life<=0 then 
@@ -240,16 +276,19 @@ function update_game()
   ship.y+=2
  end
 
- if btnp(5) then
-  local newbul={}
-  newbul.x=ship.x
-  newbul.y=ship.y-3
-  newbul.spr=32
-  add(buls,newbul)
-  sfx(0)
-  muzzle=7
+ if btn(5) then
+ 	if bultimer<=0 then
+	  local newbul={}
+	  newbul.x=ship.x
+	  newbul.y=ship.y-3
+	  newbul.spr=32
+	  add(buls,newbul)
+	  sfx(0)
+	  muzzle=7
+	  bultimer=5
+	 end 
  end
- 
+	bultimer-=1
  
 end
 
@@ -268,8 +307,19 @@ end
 -->8
 --draw
 function draw_game()	
+ 
+ if invul<=0 then
  --draw the ship
- drwmyspr(ship)
+ 	drwmyspr(ship)
+ --draw the flame of the ship
+ 	spr(flamespr,ship.x,ship.y+6)
+	else
+		if sin(t/5)<0.1 then
+		 drwmyspr(ship)
+			spr(flamespr,ship.x,ship.y+6)
+		end
+	
+	end
 	
 	
 		--draw enemies
@@ -285,8 +335,8 @@ function draw_game()
 	end
 	
 	
-	--draw the flame of the ship
-	spr(flamespr,ship.x,ship.y+6)
+
+	
 	
 	starfield()
 	
@@ -296,7 +346,10 @@ function draw_game()
 	if muzzle>0 then
 	 circfill(ship.x+3,ship.y-4,muzzle,7)
  end
+ 
+ --draw score
  print("score: "..score,40, 1,12)
+ --draw life
  for i=1,4 do
  	if i<=life then
    spr(14,i*9-8,1)
@@ -360,3 +413,4 @@ __map__
 __sfx__
 000100003f5703c57037570335702f5702b5702857024570205701c5701957015570115700c570065700257023000220002200021000200001f0001f0001e0001c0001a000170001600015000140001300012000
 0001000029650396502b650206401c6301862014620106300e6200c6200a650086500565003650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+0001000036050066502d03008630146200e6200962005630006200002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
